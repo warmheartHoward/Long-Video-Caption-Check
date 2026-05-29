@@ -1,0 +1,82 @@
+{
+  "total": 0.95625,
+  "by_stage": {
+    "structural": {
+      "score": 1.0,
+      "passed": true,
+      "enabled": true,
+      "skipped_reason": null,
+      "failure_count": 0,
+      "detail_path": null
+    },
+    "temporal": {
+      "score": 0.9125,
+      "passed": true,
+      "enabled": true,
+      "skipped_reason": null,
+      "failure_count": 0,
+      "detail_path": null
+    },
+    "factual": {
+      "score": null,
+      "passed": null,
+      "enabled": true,
+      "skipped_reason": "not_implemented",
+      "failure_count": 0,
+      "detail_path": null
+    },
+    "causal": {
+      "score": null,
+      "passed": null,
+      "enabled": true,
+      "skipped_reason": "not_implemented",
+      "failure_count": 0,
+      "detail_path": null
+    },
+    "narrative": {
+      "score": null,
+      "passed": null,
+      "enabled": true,
+      "skipped_reason": "not_implemented",
+      "failure_count": 0,
+      "detail_path": null
+    },
+    "cross_chapter": {
+      "score": null,
+      "passed": null,
+      "enabled": true,
+      "skipped_reason": "not_implemented",
+      "failure_count": 0,
+      "detail_path": null
+    },
+    "entity": {
+      "score": null,
+      "passed": null,
+      "enabled": true,
+      "skipped_reason": "not_implemented",
+      "failure_count": 0,
+      "detail_path": null
+    }
+  },
+  "by_layer": {
+    "structural": 1.0,
+    "temporal": 0.9125,
+    "factual": null,
+    "causal": null,
+    "narrative": null,
+    "cross_chapter": null,
+    "entity": null
+  },
+  "skipped_metrics": [
+    "factual",
+    "causal",
+    "narrative",
+    "cross_chapter",
+    "entity"
+  ],
+  "weakest_dimensions": [
+    "temporal",
+    "structural"
+  ],
+  "diagnosis": "当前已实装 2 个阶段；剩余 5 个阶段未运行（factual, causal, narrative, cross_chapter, entity）。 无 gold 模式：所有 reference-based 指标未计算。"
+}

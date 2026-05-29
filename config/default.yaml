@@ -1,0 +1,98 @@
+# 默认配置。所有键允许在 CLI 通过 --override 或 yaml 覆盖文件覆写。
+
+# ---- 模型选择 ----
+# 每个角色可独立配置 model 名称 + 自部署中转入口 + 显式 key；
+# api_base / api_key 留空时回退到 LiteLLM 默认（即对应 provider 的官方 endpoint
+# 与 ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY 环境变量）。
+models:
+  judge:
+    model: claude-opus-4-7        # 文本 judge，用于因果/一致性等评估
+    api_base: null
+    api_key: null
+  vlm:
+    model: gemini/gemini-1.5-pro  # 视觉 LLM，用于 IR 幻觉检测
+    api_base: null
+    api_key: null
+  qa_extractor:
+    model: claude-opus-4-7        # QA 拆解专用，可与 judge 同或不同
+    api_base: null
+    api_key: null
+
+# ---- LLM 调用参数（所有角色共享）----
+llm:
+  cache_dir: .qc_cache/llm
+  log_dir: logs/llm
+  max_concurrency: 4
+  default_temperature: 0.0
+  default_max_tokens: 1024
+
+# ---- 各阶段独立开关与查看配置 ----
+# 每个阶段都可以独立 enabled / disabled，独立打分、独立设置阈值。
+# pipeline 会按 enabled=true 的阶段顺次运行，跳过的阶段在报告中标注为 "skipped"。
+# show_in_report=true 时该阶段的得分会单独在报告顶部展示一行（即使被禁也会留位）。
+# pass_threshold 用于"单阶段是否合格"的判定，不影响 aggregate 总分。
+stages:
+  structural:
+    enabled: true
+    show_in_report: true
+    pass_threshold: 1.0       # 结构校验是硬约束，必须全过
+  temporal:
+    enabled: true
+    show_in_report: true
+    pass_threshold: 0.7
+  factual:
+    enabled: true
+    show_in_report: true
+    pass_threshold: 0.7
+  causal:
+    enabled: true
+    show_in_report: true
+    pass_threshold: 0.7
+  narrative:
+    enabled: true
+    show_in_report: true
+    pass_threshold: 0.7
+  cross_chapter:
+    enabled: true
+    show_in_report: true
+    pass_threshold: 0.7
+  entity:
+    enabled: true
+    show_in_report: true
+    pass_threshold: 0.7
+
+# ---- 时序自洽阈值 ----
+temporal:
+  micro_segmentation_threshold_sec: 3.0   # 时长 < 3s 视为微碎切分
+  long_event_threshold_sec: 60.0          # 时长 > 60s 视为大跨度
+
+# ---- gold 开关 ----
+# require_gold=false 时：缺 gold 不报错，只计算 reference-free 指标；
+# require_gold=true  时：缺 gold 直接报错退出（用于上线后强约束）。
+require_gold: false
+
+# ---- 各层综合权重 ----
+# aggregate 阶段会按这些权重合成总分；
+# 缺失指标的权重会被均摊到其他存在的指标上。
+weights:
+  structural: 0.10
+  temporal:
+    reference_free: 0.10
+    reference_based: 0.10
+  factual:
+    reference_free: 0.15
+    reference_based: 0.15
+  causal: 0.15
+  narrative:
+    reference_free: 0.05
+    reference_based: 0.05
+  cross_chapter: 0.10
+  entity: 0.05
+
+# ---- 报告输出 ----
+report:
+  output_dir: out
+  show_weakest_top_k: 5
+  html_template: templates/report.html
+  per_stage_view: true          # 报告中每个阶段单独一栏（分数 / 是否通过 / 失败案例数）
+  per_stage_json: true          # 同时为每个阶段输出独立的 <stage>.json，方便单独 grep / 对比

@@ -1,0 +1,11 @@
+{
+  "IR": null,
+  "frame_caption_consistency": null,
+  "final_caption_quality": null,
+  "step1_step3_consistency": null,
+  "AR": null,
+  "CR": null,
+  "hallucination_rate": null,
+  "omission_rate": null,
+  "per_event_breakdown": []
+}

@@ -1,0 +1,124 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug: Phase 1+2 over sample.json",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/debug_phase2.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "Debug: Phase 1+2 (--break-it 演示违规)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/debug_phase2.py",
+      "args": ["--break-it"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "qc-eval: single (sample.json, no gold)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "qc.cli",
+      "args": [
+        "single",
+        "--candidate",
+        "tests/fixtures/sample.json",
+        "--output",
+        "out/sample_run"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1",
+        "LITELLM_OFFLINE": "1"
+      }
+    },
+    {
+      "name": "qc-eval: node structural (sample.json)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "qc.cli",
+      "args": [
+        "node",
+        "structural",
+        "--candidate",
+        "tests/fixtures/sample.json"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "qc-eval: node temporal (sample.json)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "qc.cli",
+      "args": [
+        "node",
+        "temporal",
+        "--candidate",
+        "tests/fixtures/sample.json"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "Tests: pytest all",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-v", "tests/"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "Tests: pytest current file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-v", "${file}"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "Run: current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  ]
+}

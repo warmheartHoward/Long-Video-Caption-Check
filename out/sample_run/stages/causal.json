@@ -1,0 +1,9 @@
+{
+  "physical_score": null,
+  "motivational_score": null,
+  "psychological_score": null,
+  "groundedness": null,
+  "closed_vocabulary_violations": [],
+  "overspeculation_flags": [],
+  "per_event_flags": []
+}

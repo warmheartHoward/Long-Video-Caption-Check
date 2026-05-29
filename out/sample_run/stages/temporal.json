@@ -1,0 +1,28 @@
+{
+  "event_duration_stats": {
+    "mean": 8.012175000000001,
+    "median": 5.151500000000006,
+    "min": 0.7670000000000528,
+    "max": 37.19400000000002,
+    "count": 80.0
+  },
+  "micro_segmentation_ratio": 0.2625,
+  "long_event_ratio": 0.0,
+  "chapter_event_count_stats": {
+    "mean": 16.0,
+    "median": 12.0,
+    "min": 4.0,
+    "max": 29.0,
+    "count": 5.0
+  },
+  "coverage_ratio": 1.0,
+  "keyframe_density": 0.22465809845641163,
+  "chapter_iou_mean": null,
+  "chapter_f1": null,
+  "event_iou_mean": null,
+  "soda_c": null,
+  "f1_at_05": null,
+  "recall_at_thresholds": null,
+  "precision_at_thresholds": null,
+  "acc_gqa": null
+}
